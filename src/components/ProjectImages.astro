@@ -1,0 +1,27 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+interface Props {
+  images: { src: ImageMetadata; alt: string }[];
+}
+const { images } = Astro.props;
+const [first, ...rest] = images;
+---
+
+<div class="pimgs">
+  <figure class="pimg">
+    <Image src={first.src} alt={first.alt} width={1200} loading="eager" data-project-img />
+  </figure>
+  {
+    rest.length > 0 && (
+      <div class={`pimg-rest rest-${rest.length}`}>
+        {rest.map((img) => (
+          <figure class="pimg">
+            <Image src={img.src} alt={img.alt} width={800} loading="lazy" data-project-img />
+          </figure>
+        ))}
+      </div>
+    )
+  }
+</div>

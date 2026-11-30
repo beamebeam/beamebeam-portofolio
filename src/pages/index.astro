@@ -1,0 +1,49 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../layouts/Base.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import { sortProjects, CATEGORIES, categoryToParam } from "../lib/projects";
+
+const projects = sortProjects(await getCollection("projects"));
+---
+
+<Base title="Portofolio" current="portofolio">
+  <header class="page-head">
+    <p class="label">01 · Portofolio</p>
+    <h1>Karya terpilih</h1>
+  </header>
+
+  <div class="filters" role="group" aria-label="Filter kategori">
+    <button type="button" data-filter="all" aria-pressed="true">Semua</button>
+    {
+      CATEGORIES.map((c) => (
+        <button type="button" data-filter={categoryToParam(c)} aria-pressed="false">
+          {c}
+        </button>
+      ))
+    }
+  </div>
+
+  <ul class="grid">
+    {
+      projects.map((p) => (
+        <li data-card data-category={categoryToParam(p.data.category)}>
+          <ProjectCard
+            slug={p.id}
+            title={p.data.title}
+            category={p.data.category}
+            year={p.data.year}
+            image={p.data.images[0].src}
+            alt={p.data.images[0].alt}
+          />
+        </li>
+      ))
+    }
+  </ul>
+  <p class="empty" data-empty hidden>Belum ada project di kategori ini.</p>
+
+  <script>
+    import { initFilter } from "../scripts/filter";
+    initFilter();
+  </script>
+</Base>

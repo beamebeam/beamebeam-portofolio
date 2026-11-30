@@ -1,0 +1,62 @@
+---
+import Base from "../layouts/Base.astro";
+import { about } from "../lib/about";
+import { SITE } from "../site.config";
+---
+
+<Base title="About" current="about">
+  <header class="page-head">
+    <p class="label">02 · About</p>
+    <h1>Tentang saya</h1>
+  </header>
+
+  <section class="block">
+    <p class="lead">{about.summary}</p>
+    <p class="actions">
+      <a class="btn btn-green" href={SITE.cvPath} download>Download CV (PDF)</a>
+      <a class="btn btn-blue" href={SITE.linkedin} target="_blank" rel="noopener noreferrer">
+        LinkedIn <span aria-hidden="true">↗</span>
+      </a>
+    </p>
+  </section>
+
+  <section class="block">
+    <h2 class="label">Pengalaman</h2>
+    <ul class="timeline">
+      {
+        about.experience.map((e) => (
+          <li>
+            <p class="t-title">{e.role}</p>
+            <p class="t-sub">{e.org} · {e.period}</p>
+            {e.points.length > 0 && (
+              <ul class="points">
+                {e.points.map((p) => <li>{p}</li>)}
+              </ul>
+            )}
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="block">
+    <h2 class="label">Skill</h2>
+    <ul class="chips">
+      {about.skills.map((s) => <li>{s}</li>)}
+    </ul>
+  </section>
+
+  <section class="block">
+    <h2 class="label">Pendidikan</h2>
+    <ul class="timeline">
+      {
+        about.education.map((e) => (
+          <li>
+            <p class="t-title">{e.degree}</p>
+            <p class="t-sub">{e.school} · {e.period}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</Base>

@@ -1,0 +1,56 @@
+---
+import { SITE } from "../site.config";
+
+interface Props {
+  current: "portofolio" | "about" | "contact" | "project";
+}
+const { current } = Astro.props;
+const active = current === "project" ? "portofolio" : current;
+const links = [
+  { key: "portofolio", label: "Portofolio", href: "/" },
+  { key: "about", label: "About", href: "/about" },
+  { key: "contact", label: "Contact", href: "/contact" },
+];
+---
+
+<aside class="side">
+  <div class="side-head">
+    <a class="profile" href="/" aria-label={`${SITE.name}, ke beranda`}>
+      <img class="avatar" src={SITE.photo} alt={`Foto ${SITE.name}`} width="96" height="96" />
+      <span class="profile-text">
+        <span class="name">{SITE.name}</span>
+        <span class="bio">{SITE.bio}</span>
+      </span>
+    </a>
+    <button
+      type="button"
+      class="burger"
+      data-menu-toggle
+      aria-expanded="false"
+      aria-controls="site-menu"
+      aria-label="Buka menu navigasi"
+    >
+      <span aria-hidden="true">☰</span>
+    </button>
+  </div>
+
+  <a class="btn btn-green cv-btn" href={SITE.cvPath} download>Download CV</a>
+
+  <nav id="site-menu" class="menu" data-menu aria-label="Navigasi utama">
+    <p class="label menu-label">Menu</p>
+    {
+      links.map((l) => (
+        <a
+          class="navlink"
+          href={l.href}
+          aria-current={active === l.key ? "page" : undefined}
+        >
+          {l.label}
+        </a>
+      ))
+    }
+    <a class="navlink" href={SITE.linkedin} target="_blank" rel="noopener noreferrer">
+      LinkedIn <span aria-hidden="true">↗</span>
+    </a>
+  </nav>
+</aside>

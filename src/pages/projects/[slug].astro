@@ -1,0 +1,70 @@
+---
+import { getCollection, render } from "astro:content";
+import { getImage } from "astro:assets";
+import Base from "../../layouts/Base.astro";
+import ProjectImages from "../../components/ProjectImages.astro";
+
+export async function getStaticPaths() {
+  const projects = await getCollection("projects");
+  return projects.map((project) => ({
+    params: { slug: project.id },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+const d = project.data;
+const { Content } = await render(project);
+const og = await getImage({ src: d.images[0].src, width: 1200 });
+---
+
+<Base
+  title={d.title}
+  description={`${d.category} · ${d.role}`}
+  ogImage={og.src}
+  current="project"
+>
+  <a class="back" href="/">← Kembali ke portofolio</a>
+
+  <header class="page-head">
+    <p class="label">{d.category} · {d.year}</p>
+    <h1>{d.title}</h1>
+  </header>
+
+  <ProjectImages images={d.images} />
+
+  <div class="detail">
+    <div class="prose">
+      <Content />
+    </div>
+    <dl class="facts">
+      <div><dt class="label">Peran</dt><dd>{d.role}</dd></div>
+      <div><dt class="label">Tahun</dt><dd>{d.year}</dd></div>
+      {d.tools.length > 0 && <div><dt class="label">Tools</dt><dd>{d.tools.join(", ")}</dd></div>}
+      <div><dt class="label">Kategori</dt><dd>{d.category}</dd></div>
+    </dl>
+  </div>
+
+  {
+    d.links.length > 0 && (
+      <section class="links" aria-labelledby="links-title">
+        <h2 id="links-title" class="label">Lihat project ini di</h2>
+        <ul>
+          {d.links.map((l) => (
+            <li>
+              <a
+                class="btn btn-blue"
+                href={l.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-project-link
+              >
+                {l.label} <span aria-hidden="true">↗</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+</Base>

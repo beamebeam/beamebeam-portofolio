@@ -41,7 +41,7 @@
 
 **Files:**
 - Create: `package.json`, `astro.config.mjs`, `tsconfig.json`, `vitest.config.ts`, `.gitignore` (isi: `node_modules`, `dist`, `.astro`, `.superpowers`)
-- Create: `src/content.config.ts`, `src/lib/projects.ts`, `src/site.config.ts`
+- Create: `src/content.config.ts`, `src/lib/project-schema.ts` (berisi `projectSchema` dan `CATEGORY_VALUES`, murni agar bisa dites), `src/lib/projects.ts`, `src/site.config.ts`
 - Create: `content/projects/contoh-tiga-gambar/index.md`, `content/projects/contoh-dua-gambar/index.md`, `content/projects/contoh-tanpa-link/index.md` (+ gambar placeholder `1.png`, `2.png`, `3.png` di folder masing-masing, jumlah sesuai namanya)
 - Test: `tests/projects.test.ts`
 
@@ -53,7 +53,7 @@
   - `export function parseCategoryParam(raw: string | null): Category | "all"` (nilai tak dikenal atau null menghasilkan `"all"`)
   - `export function sortProjects<T extends { data: { order: number; year: number } }>(items: T[]): T[]` (order naik, lalu year turun; tidak mengubah array asal)
   - `export function filterByCategory<T extends { data: { category: Category } }>(items: T[], c: Category | "all"): T[]`
-- Produces (`src/content.config.ts`): `export const projectSchema = ({ image }: { image: () => z.ZodTypeAny }) => z.object({...})` dan koleksi `projects` yang memuat `content/projects/*/index.md`; id entri = nama folder (`generateId: ({ entry }) => entry.split("/")[0]`).
+- Produces (`src/lib/project-schema.ts`, dipakai oleh `src/content.config.ts`): `export const projectSchema = ({ image }: { image: () => z.ZodTypeAny }) => z.object({...})` dan koleksi `projects` yang memuat `content/projects/*/index.md`; id entri = nama folder (`generateId: ({ entry }) => entry.split("/")[0]`).
 - Produces (`src/site.config.ts`): `export const SITE: { name: string; bio: string; photo: string; email: string; linkedin: string; cvPath: string; socials: { label: string; url: string }[] }` dengan nilai placeholder; `siteUrl` dibaca dari `import.meta.env.SITE_URL`.
 
 Skema frontmatter: `title: string`, `category: "UI/UX" | "Graphic"`, `year: number`, `role: string`, `tools: string[]`, `order: number` (default 0), `links: { label: string; url: string (valid URL) }[]` (default `[]`), `images: { src: image(); alt: string (tidak kosong) }[]` dengan `.min(1).max(3)`.

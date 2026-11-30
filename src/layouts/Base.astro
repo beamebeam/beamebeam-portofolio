@@ -1,0 +1,47 @@
+---
+import "../styles/global.css";
+import Sidebar from "../components/Sidebar.astro";
+import { SITE } from "../site.config";
+
+interface Props {
+  title: string;
+  description?: string;
+  ogImage?: string;
+  current: "portofolio" | "about" | "contact" | "project";
+}
+
+const { title, description = SITE.bio, ogImage, current } = Astro.props;
+const fullTitle = `${title} · ${SITE.name}`;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const og = ogImage ? new URL(ogImage, Astro.site).href : undefined;
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    {og && <meta property="og:image" content={og} />}
+    <meta name="twitter:card" content={og ? "summary_large_image" : "summary"} />
+    <meta name="theme-color" content="#07090a" />
+  </head>
+  <body>
+    <div class="shell">
+      <Sidebar current={current} />
+      <main class="main">
+        <slot />
+      </main>
+    </div>
+    <script>
+      import { setupMenu } from "../scripts/menu";
+      setupMenu();
+    </script>
+  </body>
+</html>

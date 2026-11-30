@@ -1,0 +1,28 @@
+{
+  "summary": "CONTOH: Desainer UI/UX dan graphic dengan fokus pada antarmuka yang jelas dan identitas visual yang konsisten. Ganti teks ini dengan ringkasan dirimu.",
+  "experience": [
+    {
+      "role": "CONTOH: UI/UX Designer",
+      "org": "Nama Perusahaan",
+      "period": "2024 - sekarang",
+      "points": [
+        "Merancang alur dan antarmuka aplikasi dari riset sampai handoff.",
+        "Membangun dan merawat design system."
+      ]
+    },
+    {
+      "role": "CONTOH: Graphic Designer (freelance)",
+      "org": "Berbagai klien",
+      "period": "2022 - 2024",
+      "points": ["Identitas visual, poster, dan materi media sosial."]
+    }
+  ],
+  "skills": ["Figma", "Adobe Illustrator", "Adobe Photoshop", "Prototyping", "Branding"],
+  "education": [
+    {
+      "school": "CONTOH: Nama Kampus",
+      "degree": "S1 Desain Komunikasi Visual",
+      "period": "2018 - 2022"
+    }
+  ]
+}
